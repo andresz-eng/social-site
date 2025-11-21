@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cosmic Slot - InfinitePlayWorld</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-dark: #050614;
+        --accent-blue: #1f6feb;
+        --accent-purple: #8957e5;
+        --text-light: #c9d1d9;
+        --text-muted: #8b949e;
+        --glass-bg: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.1);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-light);
+        line-height: 1.6;
+        overflow-x: hidden;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 3s infinite;
+      }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+      }
+
+      nav {
+        background: rgba(5, 6, 20, 0.8);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--glass-border);
+        z-index: 100;
+        padding: 0.75rem 1rem;
+        flex-shrink: 0;
+      }
+
+      .nav-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--text-light);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-blue);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        padding: 1rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 1400px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .game-container {
+        max-width: 600px;
+        width: 100%;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 1.5rem;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        display: flex;
+        flex-direction: column;
+        margin: 1rem auto;
+      }
+
+      .game-header {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+
+      .game-title {
+        font-size: 1.75rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.25rem;
+      }
+
+      .game-subtitle {
+        color: var(--text-muted);
+        font-size: 0.875rem;
+      }
+
+      .balance-display {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+      }
+
+      .balance-item {
+        text-align: center;
+      }
+
+      .balance-label {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-bottom: 0.25rem;
+      }
+
+      .balance-value {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-light);
+      }
+
+      .slot-machine {
+        background: linear-gradient(180deg, rgba(31, 111, 235, 0.1), rgba(137, 87, 229, 0.1));
+        border: 2px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+      }
+
+      .reels-container {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+
+      .reel {
+        background: var(--bg-dark);
+        border: 2px solid var(--glass-border);
+        border-radius: 12px;
+        width: 90px;
+        height: 110px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .reel.spinning {
+        animation: reelSpin 0.5s ease-in-out;
+      }
+
+      @keyframes reelSpin {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-20px); filter: blur(5px); }
+        100% { transform: translateY(0); }
+      }
+
+      .bet-controls {
+        display: flex;
+        gap: 0.75rem;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+      }
+
+      .bet-button {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        color: var(--text-light);
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .bet-button:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .bet-display {
+        font-size: 1.25rem;
+        font-weight: 700;
+        padding: 0 0.75rem;
+        min-width: 80px;
+        text-align: center;
+      }
+
+      .spin-button {
+        width: 100%;
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        color: white;
+        border: none;
+        padding: 1rem;
+        border-radius: 12px;
+        font-size: 1.125rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .spin-button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(31, 111, 235, 0.4);
+      }
+
+      .spin-button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      .win-message {
+        text-align: center;
+        font-size: 1.125rem;
+        font-weight: 700;
+        margin-top: 0.75rem;
+        min-height: 30px;
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: pulse 1s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.7; }
+      }
+
+      @keyframes floatUp {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -150%) scale(1.5);
+        }
+      }
+
+      .reel {
+        transition: transform 0.3s ease;
+      }
+
+      .game-info {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 0;
+        margin-top: 0;
+      }
+
+      .info-toggle {
+        padding: 1rem;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 700;
+        list-style: none;
+        user-select: none;
+        transition: all 0.3s;
+      }
+
+      .info-toggle:hover {
+        color: var(--accent-blue);
+      }
+
+      .info-toggle::marker {
+        display: none;
+      }
+
+      .info-content {
+        padding: 0 1rem 1rem;
+        font-size: 0.875rem;
+        line-height: 1.6;
+      }
+
+      .info-content h3 {
+        font-size: 1rem;
+        margin: 1rem 0 0.5rem;
+        color: var(--accent-blue);
+      }
+
+      .info-content h3:first-child {
+        margin-top: 0;
+      }
+
+      .info-content p {
+        margin: 0.5rem 0;
+        color: var(--text-light);
+      }
+
+      .info-content ol {
+        margin: 0.5rem 0;
+        padding-left: 1.25rem;
+        color: var(--text-light);
+      }
+
+      .info-content li {
+        margin: 0.25rem 0;
+      }
+
+      .disclaimer-text {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        font-style: italic;
+        margin-top: 1rem;
+      }
+
+      .paytable {
+        margin: 0.75rem 0;
+      }
+
+      .paytable-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem;
+        border-bottom: 1px solid var(--glass-border);
+      }
+
+      .paytable-row:last-child {
+        border-bottom: none;
+      }
+
+      .paytable-symbols {
+        font-size: 1.25rem;
+      }
+
+      .paytable-payout {
+        font-weight: 600;
+        color: var(--accent-blue);
+        font-size: 0.875rem;
+      }
+
+      .disclaimer {
+        background: rgba(248, 81, 73, 0.1);
+        border: 1px solid rgba(248, 81, 73, 0.3);
+        border-radius: 16px;
+        padding: 2rem;
+        margin: 2rem auto;
+        max-width: 1400px;
+        display: flex;
+        gap: 2rem;
+        align-items: flex-start;
+      }
+
+      .disclaimer-icon {
+        background: linear-gradient(135deg, var(--solar-orange), var(--plasma-pink));
+        color: white;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 900;
+        flex-shrink: 0;
+        box-shadow: 0 4px 16px rgba(248, 81, 73, 0.3);
+      }
+
+      .disclaimer-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--solar-orange);
+      }
+
+      .disclaimer-content p {
+        margin-bottom: 0.75rem;
+        line-height: 1.6;
+        font-size: 0.95rem;
+      }
+
+      .disclaimer-content p:last-child {
+        margin-bottom: 0;
+      }
+
+      footer {
+        background: var(--void-black);
+        border-top: 1px solid var(--glass-border);
+        padding: 2rem 1.5rem 1.5rem;
+        margin-top: 3rem;
+        position: relative;
+        z-index: 10;
+      }
+
+      .footer-grid {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-section h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: var(--text-light);
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section a {
+        color: var(--text-muted);
+        text-decoration: none;
+        display: block;
+        padding: 0.3rem 0;
+        transition: color 0.2s;
+        font-size: 0.85rem;
+      }
+
+      .footer-section a:hover {
+        color: var(--accent-blue);
+      }
+
+      .footer-bottom {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-top: 2rem;
+        border-top: 1px solid var(--glass-border);
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.875rem;
+      }
+
+      @media (max-width: 768px) {
+        .game-container {
+          padding: 1.25rem;
+        }
+
+        .reel {
+          width: 80px;
+          height: 100px;
+          font-size: 2.5rem;
+        }
+
+        .game-title {
+          font-size: 1.5rem;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .disclaimer {
+          flex-direction: column;
+          padding: 1.5rem;
+          gap: 1.5rem;
+        }
+
+        .disclaimer-icon {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+          margin: 0 auto;
+        }
+
+        .disclaimer-content {
+          text-align: center;
+        }
+
+        .disclaimer-content h3 {
+          font-size: 1.25rem;
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1.5rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        nav {
+          padding: 0.5rem;
+        }
+
+        main {
+          padding: 0.5rem;
+        }
+
+        .game-container {
+          padding: 1rem;
+          border-radius: 12px;
+        }
+
+        .reels-container {
+          gap: 0.5rem;
+        }
+
+        .reel {
+          width: 70px;
+          height: 90px;
+          font-size: 2.25rem;
+        }
+
+        .balance-display {
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          padding: 0.75rem;
+        }
+
+        .balance-item {
+          flex: 1 1 45%;
+        }
+
+        .balance-label {
+          font-size: 0.75rem;
+        }
+
+        .balance-value {
+          font-size: 1rem;
+        }
+
+        .paytable-symbols {
+          font-size: 1rem;
+        }
+
+        .paytable-payout {
+          font-size: 0.875rem;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" id="stars-container"></div>
+
+    <nav>
+      <div class="nav-content">
+        <a href="/" class="logo">🚀 InfinitePlayWorld</a>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <div class="game-container">
+        <div class="game-header">
+          <h1 class="game-title">Cosmic Slots</h1>
+          <p class="game-subtitle">Explore the galaxy and collect virtual rewards!</p>
+        </div>
+
+        <div class="balance-display">
+          <div class="balance-item">
+            <div class="balance-label">Balance</div>
+            <div class="balance-value" id="balance">1000</div>
+          </div>
+          <div class="balance-item">
+            <div class="balance-label">Total Won</div>
+            <div class="balance-value" id="total-won">0</div>
+          </div>
+        </div>
+
+        <div class="slot-machine">
+          <div class="reels-container">
+            <div class="reel" id="reel1">🌟</div>
+            <div class="reel" id="reel2">🌟</div>
+            <div class="reel" id="reel3">🌟</div>
+          </div>
+
+          <div class="bet-controls">
+            <button class="bet-button" id="bet-down">-</button>
+            <div class="bet-display" id="bet-amount">10</div>
+            <button class="bet-button" id="bet-up">+</button>
+          </div>
+
+          <button class="spin-button" id="spin-button">Spin</button>
+
+          <div class="win-message" id="win-message"></div>
+        </div>
+
+        <details class="game-info" open>
+          <summary class="info-toggle">📖 How to Play</summary>
+          <div class="info-content">
+            <h3>Game Rules</h3>
+            <p><strong>Objective:</strong> Match three identical cosmic symbols across the three reels to win virtual credits.</p>
+
+            <p><strong>How to Play:</strong></p>
+            <ol>
+              <li>Select your bet amount using the + and - buttons (10 to 100 credits)</li>
+              <li>Click the SPIN button or press SPACE to spin the reels</li>
+              <li>Watch as each reel stops one by one from left to right</li>
+              <li>If all three symbols match, you win credits based on the paytable</li>
+            </ol>
+
+            <h3>Paytable (Multiplier × Your Bet)</h3>
+            <div class="paytable">
+              <div class="paytable-row">
+                <div class="paytable-symbols">🚀 🚀 🚀</div>
+                <div class="paytable-payout">100x - Rocket (Jackpot!)</div>
+              </div>
+              <div class="paytable-row">
+                <div class="paytable-symbols">🌟 🌟 🌟</div>
+                <div class="paytable-payout">50x - Star</div>
+              </div>
+              <div class="paytable-row">
+                <div class="paytable-symbols">🪐 🪐 🪐</div>
+                <div class="paytable-payout">25x - Planet</div>
+              </div>
+              <div class="paytable-row">
+                <div class="paytable-symbols">🛸 🛸 🛸</div>
+                <div class="paytable-payout">20x - UFO</div>
+              </div>
+              <div class="paytable-row">
+                <div class="paytable-symbols">☄️ ☄️ ☄️</div>
+                <div class="paytable-payout">15x - Comet</div>
+              </div>
+              <div class="paytable-row">
+                <div class="paytable-symbols">🌙 🌙 🌙</div>
+                <div class="paytable-payout">10x - Moon</div>
+              </div>
+              <div class="paytable-row">
+                <div class="paytable-symbols">💫 💫 💫</div>
+                <div class="paytable-payout">5x - Sparkle</div>
+              </div>
+            </div>
+
+            <h3>Special Features</h3>
+            <p><strong>🔥 Win Streak Bonus:</strong> Consecutive wins increase your multiplier by 10% per streak (e.g., 2nd win = +10%, 3rd win = +20%, etc.)</p>
+            <p><strong>🚀 Jackpot Special:</strong> Hit three rockets for special effects and maximum rewards!</p>
+            <p><strong>Example:</strong> Bet 10 credits, match three rockets 🚀 = 1,000 credits. With a 2x streak = 1,100 credits!</p>
+
+            <p class="disclaimer-text"><strong>Remember:</strong> This is a free entertainment game. All credits are virtual with no real monetary value.</p>
+          </div>
+        </details>
+      </div>
+    </main>
+
+    <section class="disclaimer">
+      <div class="disclaimer-icon">18+</div>
+      <div class="disclaimer-content">
+        <h3>Important Disclaimer</h3>
+        <p><strong>This is an entertainment platform only.</strong> InfinitePlayWorld is a free social casino where you can play slots for fun without real money or real rewards.</p>
+        <p><strong>No Real Money Gambling:</strong> All games are played with virtual credits. No real money is wagered, and no real prizes can be won.</p>
+        <p><strong>Age Restriction:</strong> You must be 18 years or older to use this platform. This site is for entertainment purposes only.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/slot.html">Play Slots</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/responsible.html">Responsible Gaming</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Support & Help</h4>
+          <ul>
+            <li><a href="https://www.gambleaware.org" target="_blank" rel="noopener noreferrer">GambleAware</a></li>
+            <li><a href="https://www.gamcare.org.uk" target="_blank" rel="noopener noreferrer">GamCare</a></li>
+            <li><a href="https://www.begambleaware.org" target="_blank" rel="noopener noreferrer">Safer Gambling</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 InfinitePlayWorld. Free social casino entertainment. 18+ | No real money involved.</p>
+      </div>
+    </footer>
+
+    <script>
+      const starsContainer = document.getElementById('stars-container');
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        starsContainer.appendChild(star);
+      }
+
+      const symbols = ['🚀', '🌟', '🪐', '🌙', '💫', '☄️', '🛸'];
+      const symbolWeights = {
+        '🚀': 2,
+        '🌟': 8,
+        '🪐': 15,
+        '🌙': 25,
+        '💫': 30,
+        '☄️': 10,
+        '🛸': 10
+      };
+
+      const payouts = {
+        '🚀': 100,
+        '🌟': 50,
+        '🪐': 25,
+        '🌙': 10,
+        '💫': 5,
+        '☄️': 15,
+        '🛸': 20
+      };
+
+      let balance = 1000;
+      let totalWon = 0;
+      let bet = 10;
+      let isSpinning = false;
+      let winStreak = 0;
+      let highScore = 0;
+
+      const balanceEl = document.getElementById('balance');
+      const totalWonEl = document.getElementById('total-won');
+      const betAmountEl = document.getElementById('bet-amount');
+      const winMessageEl = document.getElementById('win-message');
+      const spinButton = document.getElementById('spin-button');
+      const betUpButton = document.getElementById('bet-up');
+      const betDownButton = document.getElementById('bet-down');
+      const reels = [
+        document.getElementById('reel1'),
+        document.getElementById('reel2'),
+        document.getElementById('reel3')
+      ];
+
+      function updateDisplay() {
+        balanceEl.textContent = balance;
+        totalWonEl.textContent = totalWon;
+        betAmountEl.textContent = bet;
+      }
+
+      function getRandomSymbol() {
+        const weightedSymbols = [];
+        for (const [symbol, weight] of Object.entries(symbolWeights)) {
+          for (let i = 0; i < weight; i++) {
+            weightedSymbols.push(symbol);
+          }
+        }
+        return weightedSymbols[Math.floor(Math.random() * weightedSymbols.length)];
+      }
+
+      function addFloatingText(text, element) {
+        const floating = document.createElement('div');
+        floating.textContent = text;
+        floating.style.position = 'absolute';
+        floating.style.left = '50%';
+        floating.style.top = '50%';
+        floating.style.transform = 'translate(-50%, -50%)';
+        floating.style.fontSize = '2rem';
+        floating.style.fontWeight = 'bold';
+        floating.style.color = '#1f6feb';
+        floating.style.textShadow = '0 0 10px rgba(31, 111, 235, 0.5)';
+        floating.style.animation = 'floatUp 2s ease-out forwards';
+        floating.style.pointerEvents = 'none';
+        floating.style.zIndex = '1000';
+        element.style.position = 'relative';
+        element.appendChild(floating);
+
+        setTimeout(() => floating.remove(), 2000);
+      }
+
+      function calculateWin(results) {
+        if (results[0] === results[1] && results[1] === results[2]) {
+          let baseWin = payouts[results[0]] * bet;
+
+          if (winStreak > 0) {
+            const streakBonus = Math.floor(baseWin * (winStreak * 0.1));
+            baseWin += streakBonus;
+          }
+
+          return baseWin;
+        }
+        return 0;
+      }
+
+      async function spin() {
+        if (isSpinning || balance < bet) {
+          if (balance < bet) {
+            winMessageEl.textContent = 'Insufficient balance!';
+            setTimeout(() => {
+              winMessageEl.textContent = '';
+            }, 2000);
+          }
+          return;
+        }
+
+        isSpinning = true;
+        spinButton.disabled = true;
+        balance -= bet;
+        updateDisplay();
+        winMessageEl.textContent = '';
+
+        reels.forEach(reel => reel.classList.add('spinning'));
+
+        const results = [];
+        for (let i = 0; i < 3; i++) {
+          await new Promise(resolve => setTimeout(resolve, 200 * (i + 1)));
+          const symbol = getRandomSymbol();
+          results.push(symbol);
+          reels[i].textContent = symbol;
+          reels[i].classList.remove('spinning');
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 300));
+
+        const winAmount = calculateWin(results);
+        if (winAmount > 0) {
+          balance += winAmount;
+          totalWon += winAmount;
+          winStreak++;
+
+          if (balance > highScore) {
+            highScore = balance;
+          }
+
+          let message = `🎉 WON ${winAmount} CREDITS! 🎉`;
+          if (winStreak > 1) {
+            message += ` 🔥 ${winStreak}x STREAK!`;
+          }
+          if (results[0] === '🚀') {
+            message = `🚀 JACKPOT! ${winAmount} CREDITS! 🚀`;
+            addFloatingText('+' + winAmount, reels[1]);
+          }
+
+          winMessageEl.textContent = message;
+          reels.forEach(reel => {
+            reel.style.transform = 'scale(1.1)';
+            setTimeout(() => reel.style.transform = 'scale(1)', 300);
+          });
+        } else {
+          winStreak = 0;
+          winMessageEl.textContent = 'Try again!';
+          setTimeout(() => {
+            winMessageEl.textContent = '';
+          }, 2000);
+        }
+
+        if (balance <= 0) {
+          setTimeout(() => {
+            if (confirm('Game Over! Your final score: ' + highScore + '\n\nPlay again?')) {
+              balance = 1000;
+              totalWon = 0;
+              winStreak = 0;
+              updateDisplay();
+            }
+          }, 500);
+        }
+
+        updateDisplay();
+        isSpinning = false;
+        spinButton.disabled = false;
+      }
+
+      function increaseBet() {
+        if (bet < 100) {
+          bet += 10;
+          updateDisplay();
+        }
+      }
+
+      function decreaseBet() {
+        if (bet > 10) {
+          bet -= 10;
+          updateDisplay();
+        }
+      }
+
+      spinButton.addEventListener('click', spin);
+      betUpButton.addEventListener('click', increaseBet);
+      betDownButton.addEventListener('click', decreaseBet);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && !isSpinning) {
+          e.preventDefault();
+          spin();
+        }
+      });
+    </script>
+  </body>
+</html>

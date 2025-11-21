@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="InfinitePlayWorld - Experience next-generation cosmic slots. Free social casino with stunning space visuals." />
+    <title>InfinitePlayWorld - Social Casino</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-dark: #050614;
+        --accent-blue: #1f6feb;
+        --accent-purple: #8957e5;
+        --text-light: #c9d1d9;
+        --text-muted: #8b949e;
+        --glass-bg: rgba(255, 255, 255, 0.05);
+        --glass-border: rgba(255, 255, 255, 0.1);
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-light);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      .stars {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: white;
+        border-radius: 50%;
+        animation: twinkle 3s infinite;
+      }
+
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 1; }
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: rgba(5, 6, 20, 0.8);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--glass-border);
+        z-index: 100;
+        padding: 0.5rem 1.5rem;
+      }
+
+      .nav-content {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.1rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: var(--text-light);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent-blue);
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+        padding-top: 3.5rem;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 2rem 1.5rem 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 50px;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+        backdrop-filter: blur(10px);
+      }
+
+      .badge-icon {
+        width: 16px;
+        height: 16px;
+        fill: var(--accent-blue);
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 1rem;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero-description {
+        font-size: 1rem;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-buttons {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-bottom: 2rem;
+      }
+
+      .btn {
+        padding: 0.65rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: all 0.3s;
+        border: none;
+        cursor: pointer;
+        font-size: 0.9rem;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        color: white;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(31, 111, 235, 0.3);
+      }
+
+      .btn-secondary {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        color: var(--text-light);
+        backdrop-filter: blur(10px);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1rem;
+        padding: 1.5rem 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .feature-card {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 1.25rem;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+        transform: scaleX(0);
+        transition: transform 0.3s;
+      }
+
+      .feature-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .feature-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.75rem;
+        font-size: 1.25rem;
+      }
+
+      .feature-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .feature-card p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      .showcase {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        padding: 1.5rem 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: center;
+      }
+
+      .showcase-content h2 {
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .showcase-content p {
+        color: var(--text-muted);
+        margin-bottom: 1.25rem;
+        font-size: 0.95rem;
+      }
+
+      .showcase-image {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 12px;
+        padding: 0;
+        backdrop-filter: blur(10px);
+        aspect-ratio: 16/9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .stats {
+        background: radial-gradient(circle at center, rgba(31, 111, 235, 0.1), transparent);
+        padding: 1.5rem 1.5rem;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .stat-item h3 {
+        font-size: 2rem;
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.4rem;
+      }
+
+      .stat-item p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      footer {
+        background: var(--glass-bg);
+        border-top: 1px solid var(--glass-border);
+        backdrop-filter: blur(10px);
+        padding: 2rem 1.5rem 1rem;
+        margin-top: 2rem;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1.5rem;
+        max-width: 1200px;
+        margin: 0 auto 1.5rem;
+      }
+
+      .footer-section h4 {
+        margin-bottom: 0.75rem;
+        color: var(--text-light);
+        font-size: 0.95rem;
+      }
+
+      .footer-section ul {
+        list-style: none;
+      }
+
+      .footer-section a {
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.3s;
+        display: block;
+        margin-bottom: 0.4rem;
+        font-size: 0.9rem;
+      }
+
+      .footer-section a:hover {
+        color: var(--accent-blue);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--glass-border);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      .disclaimer {
+        background: linear-gradient(135deg, rgba(255, 59, 59, 0.15), rgba(255, 120, 0, 0.15));
+        border: 2px solid rgba(255, 59, 59, 0.4);
+        border-radius: 16px;
+        padding: 2rem;
+        margin: 2rem auto;
+        max-width: 1200px;
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 2rem;
+        align-items: center;
+        backdrop-filter: blur(10px);
+      }
+
+      .disclaimer-icon {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #ff3b3b, #ff7800);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: white;
+        flex-shrink: 0;
+        box-shadow: 0 8px 24px rgba(255, 59, 59, 0.4);
+      }
+
+      .disclaimer-content h3 {
+        font-size: 1.5rem;
+        color: #ff3b3b;
+        margin-bottom: 0.75rem;
+        font-weight: 700;
+      }
+
+      .disclaimer-content p {
+        color: var(--text-light);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 0.5rem;
+      }
+
+      .disclaimer-content strong {
+        color: #ff7800;
+        font-weight: 700;
+      }
+
+      @media (max-width: 968px) {
+        .disclaimer {
+          grid-template-columns: 1fr;
+          text-align: center;
+          padding: 1.5rem;
+        }
+
+        .disclaimer-icon {
+          margin: 0 auto;
+          width: 100px;
+          height: 100px;
+          font-size: 3rem;
+        }
+
+        .disclaimer-content h3 {
+          font-size: 1.25rem;
+        }
+
+        .disclaimer-content p {
+          font-size: 0.95rem;
+        }
+        .nav-links {
+          display: none;
+        }
+
+        .showcase {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 2.5rem;
+        }
+
+        .footer-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .cta-buttons {
+          flex-direction: column;
+        }
+
+        .features {
+          grid-template-columns: 1fr;
+        }
+
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stars" id="stars-container"></div>
+
+    <nav>
+      <div class="nav-content">
+        <div class="logo">🚀 InfinitePlayWorld</div>
+        <ul class="nav-links">
+          <li><a href="#games">Games</a></li>
+          <li><a href="#features">Features</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div class="badge">
+          <svg class="badge-icon" viewBox="0 0 16 16">
+            <path d="M8 0L10 6H16L11 9.5L13 16L8 12L3 16L5 9.5L0 6H6L8 0Z"/>
+          </svg>
+          <span>Free Social Casino</span>
+        </div>
+
+        <h1>
+          Play <span class="gradient-text">Cosmic Slots</span>
+        </h1>
+
+        <p class="hero-description">
+          Social casino gaming with space-themed visuals and entertainment. Free to play. No real money involved.
+        </p>
+
+        <div class="cta-buttons">
+          <a href="/slot.html" class="btn btn-primary">
+            Play Now
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M6 3L11 8L6 13V3Z"/>
+            </svg>
+          </a>
+          <a href="#features" class="btn btn-secondary">
+            Learn More
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M8 3V13M3 8H13"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="features" id="features">
+        <div class="feature-card">
+          <div class="feature-icon">🎰</div>
+          <h3>Cosmic Slots</h3>
+          <p>Immersive slot experience with space-themed graphics and smooth animations.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌟</div>
+          <h3>Free to Play</h3>
+          <p>Enjoy unlimited gaming with virtual credits. No deposits or real money required.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Stunning Design</h3>
+          <p>Beautiful glassmorphism UI with cosmic animations and stellar visual effects.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Mobile Ready</h3>
+          <p>Optimized for all devices. Play anywhere, anytime on your phone or desktop.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Safe & Secure</h3>
+          <p>Social entertainment only. No financial transactions or personal data required.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Play</h3>
+          <p>No downloads or installations. Start playing instantly in your browser.</p>
+        </div>
+      </section>
+
+      <section class="showcase">
+        <div class="showcase-content">
+          <h2><span class="gradient-text">Cosmic Slot Machine</span></h2>
+          <p>Space-themed slot game with colorful visuals and animations. Play for entertainment with virtual credits. No real money or prizes available.</p>
+          <a href="/slot.html" class="btn btn-primary">
+            Launch Game
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+              <path d="M6 3L11 8L6 13V3Z"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="showcase-image">
+          <img src="/public/cosmik.jpg" alt="Cosmic Slots" style="width: 100%; height: 100%; object-fit: cover; border-radius: 16px;">
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <h3>Free</h3>
+            <p>Entertainment</p>
+          </div>
+
+          <div class="stat-item">
+            <h3>Virtual</h3>
+            <p>Credits Only</p>
+          </div>
+
+          <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Always Online</p>
+          </div>
+
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Free to Play</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="disclaimer">
+      <div class="disclaimer-icon">18+</div>
+      <div class="disclaimer-content">
+        <h3>Important Disclaimer</h3>
+        <p><strong>This is an entertainment platform only.</strong> InfinitePlayWorld is a free social casino where you can play slots for fun without real money or real rewards.</p>
+        <p><strong>No Real Money Gambling:</strong> All games are played with virtual credits. No real money is wagered, and no real prizes can be won.</p>
+        <p><strong>Age Restriction:</strong> You must be 18 years or older to use this platform. This site is for entertainment purposes only.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/slot.html">Play Slots</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="/terms.html">Terms of Service</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/cookies.html">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="/responsible.html">Responsible Gaming</a></li>
+            <li><a href="/faq.html">FAQ</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Support & Help</h4>
+          <ul>
+            <li><a href="https://www.gambleaware.org" target="_blank" rel="noopener noreferrer">GambleAware</a></li>
+            <li><a href="https://www.gamcare.org.uk" target="_blank" rel="noopener noreferrer">GamCare</a></li>
+            <li><a href="https://www.begambleaware.org" target="_blank" rel="noopener noreferrer">Safer Gambling</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 InfinitePlayWorld. Free social casino entertainment. 18+ | No real money involved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Generate 100 stars
+      const starsContainer = document.getElementById('stars-container');
+      for (let i = 0; i < 100; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        starsContainer.appendChild(star);
+      }
+    </script>
+  </body>
+</html>
